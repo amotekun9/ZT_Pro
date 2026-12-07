@@ -1,9 +1,9 @@
 `timescale 1ns / 1ps
 
 module biss_c_reader (
-    input  wire        sys_clk,          // 50MHz ç³»ç»Ÿæ—¶é’Ÿ
+    input  wire        sys_clk,          // 50MHz ÏµÍ³Ê±ÖÓ
     input  wire        sys_rst_n,
-    input  wire        cnt_clr,          // æŒ‰é”®è§¦å‘æ¸…é›¶
+    input  wire        cnt_clr,          // °´¼ü´¥·¢ÇåÁã
     
     output reg         biss_clk,         
     input  wire        biss_dat,         
@@ -11,17 +11,17 @@ module biss_c_reader (
     output reg [19:0]  read_angle_count,
     output reg [19:0]  CRC_Right_count,
     
-    output reg [15:0]  current_angle     // æ–°å¢ï¼šå®æ—¶æ­£ç¡®è§’åº¦è¾“å‡º
+    output reg [15:0]  current_angle     // ĞÂÔö£ºÊµÊ±ÕıÈ·½Ç¶ÈÊä³ö
 );
 
     // ==========================================
-    // æ ¸å¿ƒè°ƒæ•´ 1: é™ä½ BiSS é©±åŠ¨æ—¶é’Ÿé¢‘ç‡åˆ° 1MHz
-    // 50MHz / 1MHz = 50ä¸ªå‘¨æœŸã€‚åŠå‘¨æœŸä¸º 25ä¸ªå‘¨æœŸã€‚
-    // è¿™å®Œç¾åŒ¹é…äº†å•ç‰‡æœº GPIO ç¿»è½¬çš„ç‰©ç†é€Ÿåº¦ï¼Œæ¶ˆé™¤çº¿ç¼†å»¶è¿Ÿè¯¯ç ã€‚
+    // ºËĞÄµ÷Õû 1: ½µµÍ BiSS Çı¶¯Ê±ÖÓÆµÂÊµ½ 1MHz
+    // 50MHz / 1MHz = 50¸öÖÜÆÚ¡£°ëÖÜÆÚÎª 25¸öÖÜÆÚ¡£
+    // ÕâÍêÃÀÆ¥ÅäÁËµ¥Æ¬»ú GPIO ·­×ªµÄÎïÀíËÙ¶È£¬Ïû³ıÏßÀÂÑÓ³ÙÎóÂë¡£
     // ==========================================
     localparam DELAY_HALF = 5'd24; 
 
-    // å¼‚æ­¥ä¿¡å·åŒæ­¥ï¼Œé˜²æ­¢äºšç¨³æ€
+    // Òì²½ĞÅºÅÍ¬²½£¬·ÀÖ¹ÑÇÎÈÌ¬
     reg dat_sync_0, dat_sync_1;
     always @(posedge sys_clk or negedge sys_rst_n) begin
         if (!sys_rst_n) begin
@@ -46,7 +46,7 @@ module biss_c_reader (
     reg [5:0]  bit_cnt;         
     
     // ==========================================
-    // æ ¸å¿ƒè°ƒæ•´ 2: æ‰©å¤§è¿‡é‡‡æ ·çª—å£åˆ° 40 ä½
+    // ºËĞÄµ÷Õû 2: À©´ó¹ı²ÉÑù´°¿Úµ½ 40 Î»
     // ==========================================
     reg [39:0] shift_reg;       
     reg [23:0] aligned_frame;   
@@ -102,7 +102,7 @@ module biss_c_reader (
                         delay_cnt <= 5'd0;
                         shift_reg <= {shift_reg[38:0], dat_sync_1}; 
                         
-                        // å¼ºåˆ¶é‡‡é›† 40 æ¬¡ï¼Œå½»åº•è¦†ç›–å„ç§æ¯›åˆºå’Œ Ack å»¶é•¿
+                        // Ç¿ÖÆ²É¼¯ 40 ´Î£¬³¹µ×¸²¸Ç¸÷ÖÖÃ«´ÌºÍ Ack ÑÓ³¤
                         if (bit_cnt == 6'd39) state <= CLK_LOW_LAST; 
                         else begin
                             bit_cnt <= bit_cnt + 1'b1;
@@ -121,7 +121,7 @@ module biss_c_reader (
                 end
 
                 ALIGN_FRAME: begin
-                    // è¶…çº§å®½å®¹çª—å£ï¼šåœ¨ 40 ä½æ•°æ®ä¸­æ»‘åŠ¨å¯»æ‰¾å”¯ä¸€çš„ 3'b010 (Ack, Start, CDS) å¤´
+                    // ³¬¼¶¿íÈİ´°¿Ú£ºÔÚ 40 Î»Êı¾İÖĞ»¬¶¯Ñ°ÕÒÎ¨Ò»µÄ 3'b010 (Ack, Start, CDS) Í·
                     if      (shift_reg[39:37] == 3'b010) aligned_frame <= shift_reg[36:13];
                     else if (shift_reg[38:36] == 3'b010) aligned_frame <= shift_reg[35:12];
                     else if (shift_reg[37:35] == 3'b010) aligned_frame <= shift_reg[34:11];
@@ -166,12 +166,12 @@ module biss_c_reader (
                         if ((received_crc == (~calc_crc & 6'h3F)) && (aligned_frame != 24'd0)) begin
                             if (CRC_Right_count < 20'd999_999)
                                 CRC_Right_count <= CRC_Right_count + 1'b1;
-                                // æ ¡éªŒæˆåŠŸï¼Œæå–18ä½æ•°æ®çš„é«˜16ä½ä½œä¸ºè§’åº¦æ›´æ–°æ˜¾ç¤º
+                                // Ğ£Ñé³É¹¦£¬ÌáÈ¡18Î»Êı¾İµÄ¸ß16Î»×÷Îª½Ç¶È¸üĞÂÏÔÊ¾
                             	current_angle <= aligned_frame[23:8];
                         end
                     end
                     
-                    // æ”¾å®½è¶…æ—¶æ£€æµ‹é™åˆ¶åˆ° 40us (2000ä¸ªå‘¨æœŸ)
+                    // ·Å¿í³¬Ê±¼ì²âÏŞÖÆµ½ 40us (2000¸öÖÜÆÚ)
                     if (dat_sync_1 == 1'b1 || timeout_cnt >= 12'd2000) begin
                         state <= WAIT_NEXT_FRAME; 
                         delay_next_cnt <= 16'd0;
@@ -180,7 +180,7 @@ module biss_c_reader (
                 
                 WAIT_NEXT_FRAME: begin
                     biss_clk <= 1'b1;
-                    // 20us å¼ºåˆ¶å¸§é—´éš”ï¼Œæ»¡è¶³å•ç‰‡æœºè¯»å–ç‰¹æ€§çš„å®‰å…¨ä½™é‡
+                    // 20us Ç¿ÖÆÖ¡¼ä¸ô£¬Âú×ãµ¥Æ¬»ú¶ÁÈ¡ÌØĞÔµÄ°²È«ÓàÁ¿
                     if (delay_next_cnt >= 16'd1000) begin 
                         state <= IDLE;
                     end else delay_next_cnt <= delay_next_cnt + 1'b1;

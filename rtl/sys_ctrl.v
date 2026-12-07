@@ -2,7 +2,7 @@
 
 module sys_ctrl
 #(
-    parameter CNT_5S_MAX  = 28'd249_999_999 // 50MHzæ—¶é’Ÿ 5s
+    parameter CNT_5S_MAX  = 28'd249_999_999 // 50MHzÊ±ÖÓ 5s
 )
 (
     input  wire        sys_clk,
@@ -14,7 +14,7 @@ module sys_ctrl
     
     input  wire [19:0] read_angle_count,
     input  wire [19:0] CRC_Right_count,
-    input  wire [15:0] current_angle,   // æ–°å¢æ¥æ”¶æœ€æ–°è§’åº¦
+    input  wire [15:0] current_angle,   // ĞÂÔö½ÓÊÕ×îĞÂ½Ç¶È
     
     output reg         cnt_clr,
     
@@ -77,12 +77,12 @@ module sys_ctrl
             end else begin
                 case (state)
                     S_IDLE: begin
-                        // åŠŸèƒ½å˜æ›´ï¼šä¸Šç”µ/ç©ºé—²æ—¶ï¼ŒæŒç»­æ˜¾ç¤ºæœ€æ–°é€šè¿‡æ ¡éªŒçš„è§’åº¦
+                        // ¹¦ÄÜ±ä¸ü£ºÉÏµç/¿ÕÏĞÊ±£¬³ÖĞøÏÔÊ¾×îĞÂÍ¨¹ıĞ£ÑéµÄ½Ç¶È
                         data <= {4'h0, current_angle};
                         point <= 6'b000_000;
                     end
                     
-                    // ============ æ¨¡å¼ 1: é‡‡æ ·æ€»æ¬¡æ•° ============
+                    // ============ Ä£Ê½ 1: ²ÉÑù×Ü´ÎÊı ============
                     S_M1_COUNT: begin
                         data <= 20'd0; 
                         if (timer_cnt >= CNT_5S_MAX) begin
@@ -92,7 +92,7 @@ module sys_ctrl
                     end
                     S_M1_DISP: data <= snap_total_cnt; 
                     
-                    // ============ æ¨¡å¼ 2: CRCæˆåŠŸæ¬¡æ•° ============
+                    // ============ Ä£Ê½ 2: CRC³É¹¦´ÎÊı ============
                     S_M2_COUNT: begin
                         data <= 20'd0; 
                         if (timer_cnt >= CNT_5S_MAX) begin
@@ -102,7 +102,7 @@ module sys_ctrl
                     end
                     S_M2_DISP: data <= snap_crc_cnt; 
 
-                    // ============ æ¨¡å¼ 3: æˆåŠŸç‡è®¡ç®— ============
+                    // ============ Ä£Ê½ 3: ³É¹¦ÂÊ¼ÆËã ============
                     S_M3_COUNT: begin
                         data <= 20'd0; 
                         if (timer_cnt >= CNT_5S_MAX) begin

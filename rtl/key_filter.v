@@ -2,7 +2,7 @@
 
 module key_filter
 #(
-    parameter CNT_MAX = 20'd999_999 // 50MHzæ—¶é’Ÿä¸‹å¯¹åº”20ms
+    parameter CNT_MAX = 20'd999_999 // 50MHzÊ±ÖÓÏÂ¶ÔÓ¦20ms
 )
 (
     input  wire sys_clk,
@@ -24,7 +24,7 @@ module key_filter
                 cnt <= cnt + 1'b1;
                 if (cnt == CNT_MAX) begin
                     key_reg <= key_in;
-                    if (key_in == 1'b0) // æŒ‰ä¸‹æ—¶ä¸ºä½ç”µå¹³ï¼Œè§¦å‘è„‰å†²
+                    if (key_in == 1'b0) // °´ÏÂÊ±ÎªµÍµçÆ½£¬´¥·¢Âö³å
                         key_pulse <= 1'b1;
                     cnt <= 20'd0;
                 end

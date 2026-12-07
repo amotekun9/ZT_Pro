@@ -2,7 +2,7 @@
 
 module display_ctrl
 #(
-    parameter CNT_5S_MAX = 28'd249_999_999 // 50MHz æ—¶é’Ÿä¸‹ 5 ç§’çš„è®¡æ•°å€¼
+    parameter CNT_5S_MAX = 28'd249_999_999 // 50MHz Ê±ÖÓÏÂ 5 ÃëµÄ¼ÆÊıÖµ
 )
 (
     input  wire        sys_clk,
@@ -18,31 +18,31 @@ module display_ctrl
 );
 
     reg [27:0] cnt_5s;
-    reg display_sel; // 0: æ˜¾ç¤º read_angle_count, 1: æ˜¾ç¤º CRC_Right_count
+    reg display_sel; // 0: ÏÔÊ¾ read_angle_count, 1: ÏÔÊ¾ CRC_Right_count
 
-    assign point = 6'b000_000; // ä¸æ˜¾ç¤ºå°æ•°ç‚¹
-    assign sign  = 1'b0;       // ä¸æ˜¾ç¤ºè´Ÿå·
+    assign point = 6'b000_000; // ²»ÏÔÊ¾Ğ¡Êıµã
+    assign sign  = 1'b0;       // ²»ÏÔÊ¾¸ººÅ
 
-    // 5ç§’å®šæ—¶å™¨
+    // 5Ãë¶¨Ê±Æ÷
     always @(posedge sys_clk or negedge sys_rst_n) begin
         if (sys_rst_n == 1'b0) begin
             cnt_5s <= 28'd0;
             display_sel <= 1'b0;
         end else if (cnt_5s == CNT_5S_MAX) begin
             cnt_5s <= 28'd0;
-            display_sel <= ~display_sel; // 5ç§’åˆ‡æ¢ä¸€æ¬¡æ˜¾ç¤ºå†…å®¹
+            display_sel <= ~display_sel; // 5ÃëÇĞ»»Ò»´ÎÏÔÊ¾ÄÚÈİ
         end else begin
             cnt_5s <= cnt_5s + 1'b1;
         end
     end
 
-    // æ•°æ®é€‰æ‹©å¤šè·¯å¤ç”¨å™¨
+    // Êı¾İÑ¡Ôñ¶àÂ·¸´ÓÃÆ÷
     always @(posedge sys_clk or negedge sys_rst_n) begin
         if (sys_rst_n == 1'b0) begin
             data <= 20'd0;
             seg_en <= 1'b0;
         end else begin
-            seg_en <= 1'b1; // æ•°ç ç®¡å¸¸ä½¿èƒ½
+            seg_en <= 1'b1; // ÊıÂë¹Ü³£Ê¹ÄÜ
             if (display_sel == 1'b0) begin
                 data <= read_angle_count;
             end else begin

@@ -2,7 +2,7 @@
 
 module  fpga_top
 (
-    input   wire            sys_clk     ,   // 50MHz æ—¶é’Ÿ
+    input   wire            sys_clk     ,   // 50MHz Ê±ÖÓ
     input   wire            sys_rst_n   ,   
     
     input   wire            key1        ,
@@ -14,65 +14,64 @@ module  fpga_top
     output  wire            ds          ,   
     output  wire            oe          ,
     
-    // BiSS-C æ¥å£
+    // BiSS-C ½Ó¿Ú
     output  wire            biss_clk    ,
     input   wire            biss_dat
 );
 
-// å†…éƒ¨è¿çº¿ä¿¡å·
+// ÄÚ²¿Á¬ÏßĞÅºÅ
 wire    [19:0]  data    ;   
 wire    [5:0]   point   ;   
 wire            seg_en  ;   
 wire            sign    ;   
 
-wire    [19:0]  w_read_angle_count;
-wire    [19:0]  w_CRC_Right_count;
-wire    [15:0]  w_current_angle;  // æ–°å¢è¿çº¿
+wire    [19:0]  read_angle_count;
+wire    [19:0]  CRC_Right_count;
+wire    [15:0]  current_angle;  // ĞÂÔöÁ¬Ïß
 
 wire key1_pulse, key2_pulse, key3_pulse;
 wire cnt_clr;
 
-
-// 1. ä¸‰ä¸ªæŒ‰é”®æ¶ˆæŠ–å®ä¾‹åŒ–
+// 1. Èı¸ö°´¼üÏû¶¶ÊµÀı»¯
 key_filter key1_filter (.sys_clk(sys_clk), .sys_rst_n(sys_rst_n), .key_in(key1), .key_pulse(key1_pulse));
 key_filter key2_filter (.sys_clk(sys_clk), .sys_rst_n(sys_rst_n), .key_in(key2), .key_pulse(key2_pulse));
 key_filter key3_filter (.sys_clk(sys_clk), .sys_rst_n(sys_rst_n), .key_in(key3), .key_pulse(key3_pulse));
 
-// 2. æ ¸å¿ƒæ§åˆ¶ä¸é™¤æ³•æ¨¡å—
+// 2. ºËĞÄ¿ØÖÆÓë³ı·¨Ä£¿é
 sys_ctrl sys_ctrl_inst (
     .sys_clk            (sys_clk),
     .sys_rst_n          (sys_rst_n),
     .key1_pulse         (key1_pulse),
     .key2_pulse         (key2_pulse),
     .key3_pulse         (key3_pulse),
-    .read_angle_count   (w_read_angle_count),
-    .CRC_Right_count    (w_CRC_Right_count),
+    .read_angle_count   (read_angle_count),
+    .CRC_Right_count    (CRC_Right_count),
     .cnt_clr            (cnt_clr),
-    .current_angle      (w_current_angle), // è¿æ¥æ–°å¢ä¿¡å·
+    .current_angle      (current_angle), // Á¬½ÓĞÂÔöĞÅºÅ
     .data               (data),
     .point              (point),
     .seg_en             (seg_en),
     .sign               (sign)
 );
 
-// 3. å§‹ç»ˆé‡‡æ · BiSS-C æ¨¡å— (åå°æ­»å¾ªç¯æå–)
+// 3. Ê¼ÖÕ²ÉÑù BiSS-C Ä£¿é (ºóÌ¨ËÀÑ­»·ÌáÈ¡)
 biss_c_reader biss_c_reader_inst (
     .sys_clk            (sys_clk),
     .sys_rst_n          (sys_rst_n),
     .cnt_clr            (cnt_clr),
     .biss_clk           (biss_clk),
     .biss_dat           (biss_dat),
-    .read_angle_count   (w_read_angle_count),
-    .CRC_Right_count    (w_CRC_Right_count),
-    .current_angle      (w_current_angle)  // è¿æ¥æ–°å¢ä¿¡å·
+    .read_angle_count   (read_angle_count),
+    .CRC_Right_count    (CRC_Right_count),
+    .current_angle      (current_angle)  // Á¬½ÓĞÂÔöĞÅºÅ
 );
 
-// 4. é‡ç«çš„ 595 åŠ¨æ€æ‰«æé©±åŠ¨æ¨¡å— (ç»´æŒåŸæ ·ç›´æ¥ä¾‹åŒ–)
+// 4. Ò°»ğµÄ 595 ¶¯Ì¬É¨ÃèÇı¶¯Ä£¿é (Î¬³ÖÔ­ÑùÖ±½ÓÀı»¯)
 seg_595_dynamic    seg_595_dynamic_inst (
     .sys_clk    (sys_clk   ),   
     .sys_rst_n  (sys_rst_n ),   
     .data       (data      ),   
-    .point      (point     ),   // æ§åˆ¶ç™¾åˆ†æ¯”æ—¶çš„å°æ•°ç‚¹æ˜¾ç¤º
+    .point      (point     ),   // ¿ØÖÆ°Ù·Ö±ÈÊ±µÄĞ¡ÊıµãÏÔÊ¾
     .seg_en     (seg_en    ),   
     .sign       (sign      ),   
     .stcp       (stcp      ),   

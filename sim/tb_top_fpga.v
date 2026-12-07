@@ -6,10 +6,10 @@ module  tb_top_fpga();
 //****************** Parameter and Internal Signal *******************//
 //********************************************************************//
 //wire  define
-wire    stcp    ;   //è¾“å‡ºæ•°æ®å­˜å‚¨å¯„æ—¶é’Ÿ
-wire    shcp    ;   //ç§»ä½å¯„å­˜å™¨çš„æ—¶é’Ÿè¾“å…¥   
-wire    ds      ;   //ä¸²è¡Œæ•°æ®è¾“å…¥
-wire    oe      ;   //è¾“å‡ºä½¿èƒ½ä¿¡å·
+wire    stcp    ;   //Êä³öÊı¾İ´æ´¢¼ÄÊ±ÖÓ
+wire    shcp    ;   //ÒÆÎ»¼Ä´æÆ÷µÄÊ±ÖÓÊäÈë   
+wire    ds      ;   //´®ĞĞÊı¾İÊäÈë
+wire    oe      ;   //Êä³öÊ¹ÄÜĞÅºÅ
 
 //reg   define
 reg     sys_clk     ;
@@ -19,7 +19,7 @@ reg     sys_rst_n   ;
 //***************************** Main Code ****************************//
 //********************************************************************//
 
-//å¯¹sys_clk,sys_rst_nèµ‹åˆå§‹å€¼
+//¶Ôsys_clk,sys_rst_n¸³³õÊ¼Öµ
 initial
     begin
         sys_clk     =   1'b1;
@@ -28,10 +28,10 @@ initial
         sys_rst_n   <=  1'b1;
     end
 
-//clk:äº§ç”Ÿæ—¶é’Ÿ
+//clk:²úÉúÊ±ÖÓ
 always  #10 sys_clk <=  ~sys_clk;
 
-//é‡æ–°å®šä¹‰å‚æ•°å€¼ï¼Œç¼©çŸ­ä»¿çœŸæ—¶é—´
+//ÖØĞÂ¶¨Òå²ÎÊıÖµ£¬Ëõ¶Ì·ÂÕæÊ±¼ä
 defparam  top_fpga_inst.seg_595_dynamic_inst.seg_dynamic_inst.CNT_MAX=19;
 defparam  top_fpga_inst.data_gen_inst.CNT_MAX    =   49;
 
@@ -41,13 +41,13 @@ defparam  top_fpga_inst.data_gen_inst.CNT_MAX    =   49;
 //------------- top_fpga_static_inst -------------
 top_fpga  top_fpga_inst
 (
-    .sys_clk     (sys_clk   ),  //ç³»ç»Ÿæ—¶é’Ÿï¼Œé¢‘ç‡50MHz
-    .sys_rst_n   (sys_rst_n ),  //å¤ä½ä¿¡å·ï¼Œä½ç”µå¹³æœ‰æ•ˆ
+    .sys_clk     (sys_clk   ),  //ÏµÍ³Ê±ÖÓ£¬ÆµÂÊ50MHz
+    .sys_rst_n   (sys_rst_n ),  //¸´Î»ĞÅºÅ£¬µÍµçÆ½ÓĞĞ§
 
-    .stcp        (stcp      ),   //è¾“å‡ºæ•°æ®å­˜å‚¨å¯„æ—¶é’Ÿ
-    .shcp        (shcp      ),   //ç§»ä½å¯„å­˜å™¨çš„æ—¶é’Ÿè¾“å…¥
-    .ds          (ds        ),   //ä¸²è¡Œæ•°æ®è¾“å…¥
-    .oe          (oe        )    //è¾“å‡ºä½¿èƒ½ä¿¡å·
+    .stcp        (stcp      ),   //Êä³öÊı¾İ´æ´¢¼ÄÊ±ÖÓ
+    .shcp        (shcp      ),   //ÒÆÎ»¼Ä´æÆ÷µÄÊ±ÖÓÊäÈë
+    .ds          (ds        ),   //´®ĞĞÊı¾İÊäÈë
+    .oe          (oe        )    //Êä³öÊ¹ÄÜĞÅºÅ
 );
 
 endmodule

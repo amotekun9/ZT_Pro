@@ -2,38 +2,38 @@
 
 module  hc595_ctrl
 (
-    input   wire            sys_clk     ,   //ç³»ç»Ÿæ—¶é’Ÿï¼Œé¢‘ç‡50MHz
-    input   wire            sys_rst_n   ,   //å¤ä½ä¿¡å·ï¼Œä½æœ‰æ•ˆ
-    input   wire    [5:0]   sel         ,   //æ•°ç ç®¡ä½é€‰ä¿¡å·
-    input   wire    [7:0]   seg         ,   //æ•°ç ç®¡æ®µé€‰ä¿¡å·
+    input   wire            sys_clk     ,   //ÏµÍ³Ê±ÖÓ£¬ÆµÂÊ50MHz
+    input   wire            sys_rst_n   ,   //¸´Î»ĞÅºÅ£¬µÍÓĞĞ§
+    input   wire    [5:0]   sel         ,   //ÊıÂë¹ÜÎ»Ñ¡ĞÅºÅ
+    input   wire    [7:0]   seg         ,   //ÊıÂë¹Ü¶ÎÑ¡ĞÅºÅ
     
-    output  reg             stcp        ,   //æ•°æ®å­˜å‚¨å™¨æ—¶é’Ÿ
-    output  reg             shcp        ,   //ç§»ä½å¯„å­˜å™¨æ—¶é’Ÿ
-    output  reg             ds          ,   //ä¸²è¡Œæ•°æ®è¾“å…¥
-    output  wire            oe              //ä½¿èƒ½ä¿¡å·ï¼Œä½æœ‰æ•ˆ
+    output  reg             stcp        ,   //Êı¾İ´æ´¢Æ÷Ê±ÖÓ
+    output  reg             shcp        ,   //ÒÆÎ»¼Ä´æÆ÷Ê±ÖÓ
+    output  reg             ds          ,   //´®ĞĞÊı¾İÊäÈë
+    output  wire            oe              //Ê¹ÄÜĞÅºÅ£¬µÍÓĞĞ§
 );
 
 //********************************************************************//
 //****************** Parameter and Internal Signal *******************//
 //********************************************************************//
 //reg   define
-reg     [1:0]   cnt_4   ;   //åˆ†é¢‘è®¡æ•°å™¨
-reg     [3:0]   cnt_bit ;   //ä¼ è¾“ä½æ•°è®¡æ•°å™¨
+reg     [1:0]   cnt_4   ;   //·ÖÆµ¼ÆÊıÆ÷
+reg     [3:0]   cnt_bit ;   //´«ÊäÎ»Êı¼ÆÊıÆ÷
 
 //wire  define
-wire    [13:0]  data    ;   //æ•°ç ç®¡ä¿¡å·å¯„å­˜
+wire    [13:0]  data    ;   //ÊıÂë¹ÜĞÅºÅ¼Ä´æ
 
 //********************************************************************//
 //***************************** Main Code ****************************//
 //********************************************************************//
 
-//å°†æ•°ç ç®¡ä¿¡å·å¯„å­˜
+//½«ÊıÂë¹ÜĞÅºÅ¼Ä´æ
 assign  data = {seg[0],seg[1],seg[2],seg[3],seg[4],seg[5],seg[6],seg[7],sel};
 
-//å°†å¤ä½å–ååèµ‹å€¼ç»™å…¶å³å¯
+//½«¸´Î»È¡·´ºó¸³Öµ¸øÆä¼´¿É
 assign oe = ~sys_rst_n;
 
-//åˆ†é¢‘è®¡æ•°å™¨:0~3å¾ªç¯è®¡æ•°
+//·ÖÆµ¼ÆÊıÆ÷:0~3Ñ­»·¼ÆÊı
 always@(posedge sys_clk or  negedge sys_rst_n)
     if(sys_rst_n == 1'b0)
         cnt_4 <=  2'd0;
@@ -42,7 +42,7 @@ always@(posedge sys_clk or  negedge sys_rst_n)
     else
         cnt_4 <=  cnt_4 +   1'b1;
 
-//cnt_bit:æ¯è¾“å…¥ä¸€ä½æ•°æ®åŠ ä¸€
+//cnt_bit:Ã¿ÊäÈëÒ»Î»Êı¾İ¼ÓÒ»
 always@(posedge sys_clk or  negedge sys_rst_n)
     if(sys_rst_n == 1'b0)
         cnt_bit   <=  4'd0;
@@ -53,7 +53,7 @@ always@(posedge sys_clk or  negedge sys_rst_n)
     else
         cnt_bit   <=  cnt_bit;
 
-//stcp:14ä¸ªä¿¡å·ä¼ è¾“å®Œæˆä¹‹åäº§ç”Ÿä¸€ä¸ªä¸Šå‡æ²¿
+//stcp:14¸öĞÅºÅ´«ÊäÍê³ÉÖ®ºó²úÉúÒ»¸öÉÏÉıÑØ
 always@(posedge sys_clk or  negedge sys_rst_n)
     if(sys_rst_n == 1'b0)
         stcp    <=  1'b0;
@@ -62,7 +62,7 @@ always@(posedge sys_clk or  negedge sys_rst_n)
     else
         stcp    <=  1'b0;
 
-//shcp:äº§ç”Ÿå››åˆ†é¢‘ç§»ä½æ—¶é’Ÿ
+//shcp:²úÉúËÄ·ÖÆµÒÆÎ»Ê±ÖÓ
 always@(posedge sys_clk or  negedge sys_rst_n)
     if(sys_rst_n == 1'b0)
         shcp    <=  1'b0;
@@ -71,7 +71,7 @@ always@(posedge sys_clk or  negedge sys_rst_n)
     else
         shcp    <=  1'b0;
 
-//ds:å°†å¯„å­˜å™¨é‡Œå­˜å‚¨çš„æ•°ç ç®¡ä¿¡å·è¾“å…¥å³
+//ds:½«¼Ä´æÆ÷Àï´æ´¢µÄÊıÂë¹ÜĞÅºÅÊäÈë¼´
 always@(posedge sys_clk or  negedge sys_rst_n)
     if(sys_rst_n == 1'b0)
         ds  <=  1'b0;

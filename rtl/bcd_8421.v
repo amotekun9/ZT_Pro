@@ -2,16 +2,16 @@
 
 module  bcd_8421
 (
-    input   wire            sys_clk     ,   //ç³»ç»Ÿæ—¶é’Ÿï¼Œé¢‘ç‡50MHz
-    input   wire            sys_rst_n   ,   //å¤ä½ä¿¡å·ï¼Œä½ç”µå¹³æœ‰æ•ˆ
-    input   wire    [19:0]  data        ,   //è¾“å…¥éœ€è¦è½¬æ¢çš„æ•°æ®
+    input   wire            sys_clk     ,   //ÏµÍ³Ê±ÖÓ£¬ÆµÂÊ50MHz
+    input   wire            sys_rst_n   ,   //¸´Î»ĞÅºÅ£¬µÍµçÆ½ÓĞĞ§
+    input   wire    [19:0]  data        ,   //ÊäÈëĞèÒª×ª»»µÄÊı¾İ
 
-    output  reg     [3:0]   unit        ,   //ä¸ªä½BCDç 
-    output  reg     [3:0]   ten         ,   //åä½BCDç 
-    output  reg     [3:0]   hun         ,   //ç™¾ä½BCDç 
-    output  reg     [3:0]   tho         ,   //åƒä½BCDç 
-    output  reg     [3:0]   t_tho       ,   //ä¸‡ä½BCDç 
-    output  reg     [3:0]   h_hun           //åä¸‡ä½BCDç 
+    output  reg     [3:0]   unit        ,   //¸öÎ»BCDÂë
+    output  reg     [3:0]   ten         ,   //Ê®Î»BCDÂë
+    output  reg     [3:0]   hun         ,   //°ÙÎ»BCDÂë
+    output  reg     [3:0]   tho         ,   //Ç§Î»BCDÂë
+    output  reg     [3:0]   t_tho       ,   //ÍòÎ»BCDÂë
+    output  reg     [3:0]   h_hun           //Ê®ÍòÎ»BCDÂë
 );
 
 //********************************************************************//
@@ -19,15 +19,15 @@ module  bcd_8421
 // ********************************************************************//
 
 //reg   define
-reg     [4:0]   cnt_shift   ;   //ç§»ä½åˆ¤æ–­è®¡æ•°å™¨
-reg     [43:0]  data_shift  ;   //ç§»ä½åˆ¤æ–­æ•°æ®å¯„å­˜å™¨
-reg             shift_flag  ;   //ç§»ä½åˆ¤æ–­æ ‡å¿—ä¿¡å·
+reg     [4:0]   cnt_shift   ;   //ÒÆÎ»ÅĞ¶Ï¼ÆÊıÆ÷
+reg     [43:0]  data_shift  ;   //ÒÆÎ»ÅĞ¶ÏÊı¾İ¼Ä´æÆ÷
+reg             shift_flag  ;   //ÒÆÎ»ÅĞ¶Ï±êÖ¾ĞÅºÅ
 
 //********************************************************************//
 //***************************** Main Code ****************************//
 //********************************************************************//
 
-//cnt_shift:ä»0åˆ°21å¾ªç¯è®¡æ•°
+//cnt_shift:´Ó0µ½21Ñ­»·¼ÆÊı
 always@(posedge sys_clk or negedge sys_rst_n)
     if(sys_rst_n == 1'b0)
         cnt_shift   <=  5'd0;
@@ -38,7 +38,7 @@ always@(posedge sys_clk or negedge sys_rst_n)
     else
         cnt_shift   <=  cnt_shift;
 
-//data_shiftï¼šè®¡æ•°å™¨ä¸º0æ—¶èµ‹åˆå€¼ï¼Œè®¡æ•°å™¨ä¸º1~20æ—¶è¿›è¡Œç§»ä½åˆ¤æ–­æ“ä½œ
+//data_shift£º¼ÆÊıÆ÷Îª0Ê±¸³³õÖµ£¬¼ÆÊıÆ÷Îª1~20Ê±½øĞĞÒÆÎ»ÅĞ¶Ï²Ù×÷
 always@(posedge sys_clk or negedge sys_rst_n)
     if(sys_rst_n == 1'b0)
         data_shift  <=  44'b0;
@@ -58,23 +58,23 @@ always@(posedge sys_clk or negedge sys_rst_n)
     else
         data_shift  <=  data_shift;
 
-//shift_flagï¼šç§»ä½åˆ¤æ–­æ ‡å¿—ä¿¡å·ï¼Œç”¨äºæ§åˆ¶ç§»ä½åˆ¤æ–­çš„å…ˆåé¡ºåº
+//shift_flag£ºÒÆÎ»ÅĞ¶Ï±êÖ¾ĞÅºÅ£¬ÓÃÓÚ¿ØÖÆÒÆÎ»ÅĞ¶ÏµÄÏÈºóË³Ğò
 always@(posedge sys_clk or negedge sys_rst_n)
     if(sys_rst_n == 1'b0)
         shift_flag  <=  1'b0;
     else
         shift_flag  <=  ~shift_flag;
 
-//å½“è®¡æ•°å™¨ç­‰äº20æ—¶ï¼Œç§»ä½åˆ¤æ–­æ“ä½œå®Œæˆï¼Œå¯¹å„ä¸ªä½æ•°çš„BCDç è¿›è¡Œèµ‹å€¼
+//µ±¼ÆÊıÆ÷µÈÓÚ20Ê±£¬ÒÆÎ»ÅĞ¶Ï²Ù×÷Íê³É£¬¶Ô¸÷¸öÎ»ÊıµÄBCDÂë½øĞĞ¸³Öµ
 always@(posedge sys_clk or negedge sys_rst_n)
-    if(sys_rst_n == 1'b0)
-        begin
-            unit    <=  4'b0;
-            ten     <=  4'b0;
-            hun     <=  4'b0;
-            tho     <=  4'b0;
-            t_tho   <=  4'b0;
-            h_hun   <=  4'b0;
+	if(sys_rst_n == 1'b0)
+		begin
+			unit	<=  4'b0;
+			ten		<=  4'b0;
+            hun		<=  4'b0;
+			tho		<=  4'b0;
+            t_tho	<=  4'b0;
+			h_hun	<=  4'b0;
         end
     else    if(cnt_shift == 5'd21)
         begin
