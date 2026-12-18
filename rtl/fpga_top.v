@@ -8,11 +8,15 @@ module  fpga_top
     input   wire            key1        ,
     input   wire            key2        ,
     input   wire            key3        ,
-
+    
+	input   wire            uart_rx     ,
+	output  wire            uart_tx     ,   
+	
     output  wire            stcp        ,   
     output  wire            shcp        ,   
     output  wire            ds          ,   
     output  wire            oe          ,
+    output  wire            led         ,
     
     // BiSS-C 接口
     output  wire            biss_clk    ,
@@ -63,7 +67,9 @@ biss_c_reader biss_c_reader_inst (
     .biss_dat           (biss_dat),
     .read_angle_count   (read_angle_count),
     .CRC_Right_count    (CRC_Right_count),
-    .current_angle      (current_angle)  // 连接新增信号
+    .current_angle      (current_angle),  // 连接新增信号
+    .uart_rx			(uart_rx),
+    .uart_tx			(uart_tx)
 );
 
 // 4. 野火的 595 动态扫描驱动模块 (维持原样直接例化)
@@ -79,5 +85,14 @@ seg_595_dynamic    seg_595_dynamic_inst (
     .ds         (ds        ),   
     .oe         (oe        )    
 );
+
+//LED测试
+led_test led_test_inst(
+.sys_clk    (sys_clk ),   
+.sys_rst_n  (sys_rst_n ),   
+.led		(led)
+); 
+
+
 
 endmodule
