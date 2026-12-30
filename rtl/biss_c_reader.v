@@ -4,40 +4,41 @@ module biss_c_reader (
     input  wire        sys_clk,          // 50MHz 系统时钟
     input  wire        sys_rst_n,
     input  wire        cnt_clr,          // 按键触发清零
-    
+
     output reg         biss_clk,       
     input  wire        biss_dat,         
-    input   wire            uart_rx     ,
-	output  wire            uart_tx     ,   
+//    input   wire            uart_rx     ,
+//	output  wire            uart_tx     ,   
     output reg [19:0]  read_angle_count,
     output reg [19:0]  CRC_Right_count,
     
     output reg [15:0]  current_angle     // 新增：实时正确角度输出
 );
 
-parameter CLK_FRE=30'd50_000_00;	//100ms
-reg [7:0]  head;
-reg [7:0]  send_data[8];
-reg tx_flag;
+//parameter CLK_FRE=30'd50_000_00;	//100ms
+//second      second_inst(sys_clk,sys_rst_n,CLK_FRE,sec);
 
-uart_test uart_test_inst(
-.sys_clk    (sys_clk ),
-.sys_rst_n  (sys_rst_n ),
-.head		(head),
-.data0		(send_data[0]),
-.data1		(send_data[1]),
-.data2		(send_data[2]),
-.data3		(send_data[3]),
-.data4		(send_data[4]),
-.data5		(send_data[5]),
-.data6		(send_data[6]),
-.data7		(send_data[7]),
-.uart_rx	(uart_rx),
-.uart_tx	(uart_tx),
-.flag		(tx_flag)
-);
+//reg [7:0]  head;
+//reg [7:0]  send_data[8];
+//reg tx_flag;
 
-second      second_inst(sys_clk,sys_rst_n,CLK_FRE,sec);
+//uart_test uart_test_inst(
+//.sys_clk    (sys_clk ),
+//.sys_rst_n  (sys_rst_n ),
+//.head		(head),
+//.data0		(send_data[0]),
+//.data1		(send_data[1]),
+//.data2		(send_data[2]),
+//.data3		(send_data[3]),
+//.data4		(send_data[4]),
+//.data5		(send_data[5]),
+//.data6		(send_data[6]),
+//.data7		(send_data[7]),
+//.uart_rx	(uart_rx),
+//.uart_tx	(uart_tx),
+//.flag		(tx_flag)
+//);
+
 
 // ==========================================
 // 核心调整 1: 降低 BiSS 驱动时钟频率到 1MHz
@@ -216,26 +217,26 @@ always @(posedge sys_clk or negedge sys_rst_n) begin
     end
 end
 
-always @(posedge sys_clk or negedge sys_rst_n) begin
-    if (!sys_rst_n) begin
-        tx_flag      <= 1'b0;
-        head         <= 8'h00;
-        send_data[1] <= 8'd0;
-        send_data[0] <= 8'd0;
-    end else if (sec) begin
-        tx_flag      <= 1'b1;
-        head         <= 8'ha0;
-        send_data[0] <= read_angle_count/65536;
-        send_data[1] <= read_angle_count/256;
-        send_data[2] <= read_angle_count%256;
-        send_data[3] <= CRC_Right_count/65536;
-        send_data[4] <= CRC_Right_count/256;
-        send_data[5] <= CRC_Right_count%256;
-        send_data[6] <= current_angle/256;
-        send_data[7] <= current_angle%256;
-    end else begin
-        tx_flag <= 1'b0; // 单周期脉冲触发，无需依赖子模块握手信号清零
-    end
-end
+//always @(posedge sys_clk or negedge sys_rst_n) begin
+//    if (!sys_rst_n) begin
+//        tx_flag      <= 1'b0;
+//        head         <= 8'h00;
+//        send_data[1] <= 8'd0;
+//        send_data[0] <= 8'd0;
+//    end else if (sec) begin
+//        tx_flag      <= 1'b1;
+//        head         <= 8'ha0;
+//        send_data[0] <= read_angle_count/65536;
+//        send_data[1] <= read_angle_count/256;
+//        send_data[2] <= read_angle_count%256;
+//        send_data[3] <= CRC_Right_count/65536;
+//        send_data[4] <= CRC_Right_count/256;
+//        send_data[5] <= CRC_Right_count%256;
+//        send_data[6] <= current_angle/256;
+//        send_data[7] <= current_angle%256;
+//    end else begin
+//        tx_flag <= 1'b0; // 单周期脉冲触发，无需依赖子模块握手信号清零
+//    end
+//end
 
 endmodule
